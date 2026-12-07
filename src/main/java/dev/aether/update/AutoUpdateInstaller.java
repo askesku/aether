@@ -43,50 +43,7 @@ public final class AutoUpdateInstaller {
     }
 
     public static void checkAndInstallLatest() {
-        if (installStarted) {
-            return;
-        }
-
-        installStarted = true;
-        status = "Checking for updates";
-        CompletableFuture.runAsync(() -> {
-            try {
-                Release release = fetchLatestRelease();
-                String currentVersion = currentVersion();
-                String latestVersion = stripTagPrefix(release.tagName());
-                if (!UpdateChecker.isNewer(latestVersion, stripTagPrefix(currentVersion))) {
-                    status = "Current (" + currentVersion + ")";
-                    Aether.LOGGER.info("[aether] AutoUpdate: already current ({})", currentVersion);
-                    return;
-                }
-
-                status = "Downloading " + release.tagName();
-                byte[] jarBytes = downloadReleaseJar(release);
-                Install install = installUpdate(release, jarBytes);
-                Path helperScript = schedulePostExitPrompt(install, currentVersion, release.tagName());
-                status = "Installed: " + currentVersion + " -> " + release.tagName();
-                Aether.LOGGER.info(
-                        "[aether] AutoUpdate: installed update {} -> {}; newModPath={}, oldModDeleted={}, helper={}",
-                        currentVersion,
-                        release.tagName(),
-                        install.newModPath(),
-                        install.oldModDeleted(),
-                        helperScript);
-
-                Minecraft client = Minecraft.getInstance();
-                client.execute(() -> NotificationManager.success(
-                        "Aether Updated",
-                        "The mod has been updated from version " + currentVersion + " to version "
-                                + release.tagName() + "!",
-                        10000));
-            } catch (Exception e) {
-                installStarted = false;
-                status = "Failed: " + e.getMessage();
-                Aether.LOGGER.warn("[aether] AutoUpdate: failed to install latest release", e);
-                Minecraft client = Minecraft.getInstance();
-                client.execute(() -> NotificationManager.error("Aether Auto Update Failed", e.getMessage(), 8000));
-            }
-        });
+        status = "Disabled in privacy-hardened build";
     }
 
     public static String getStatus() {
