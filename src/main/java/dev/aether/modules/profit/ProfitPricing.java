@@ -456,39 +456,9 @@ public final class ProfitPricing {
     }
 
     public String fetchIdByName(String name) {
-        if (name == null || name.isBlank()) {
-            return null;
-        }
-        if (idByNameCache.containsKey(name)) {
-            String cached = idByNameCache.get(name);
-            return cached.isEmpty() ? null : cached;
-        }
-
-        try {
-            // cofl wants %20 for spaces; URLEncoder's + form returns an empty result set
-            String encoded = URLEncoder.encode(name, StandardCharsets.UTF_8).replace("+", "%20");
-            HttpClient http = HttpClient.newBuilder()
-                    .connectTimeout(Duration.ofSeconds(3))
-                    .build();
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create("https://sky.coflnet.com/api/item/search/" + encoded))
-                    .GET()
-                    .build();
-            HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
-            if (response.statusCode() == 200) {
-                JsonArray results = JsonParser.parseString(response.body()).getAsJsonArray();
-                if (!results.isEmpty()) {
-                    String tag = results.get(0).getAsJsonObject().get("id").getAsString();
-                    idByNameCache.put(name, tag);
-                    return tag;
-                }
-            }
-        } catch (Exception e) {
-            System.err.println("[Aether] Cofl item ID lookup failed for '" + name + "': " + e.getMessage());
-        }
-
-        idByNameCache.put(name, "");
-        return null;
+        if (name == null || name.isBlank()) return null;
+        String cached = idByNameCache.get(name);
+        return cached == null || cached.isEmpty() ? null : cached;
     }
 
     private double getPreferredPrice(String lookupKey) {
