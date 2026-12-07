@@ -136,35 +136,10 @@ public final class DynamicPestsManager {
     // -------------------------------------------------------------------------
 
     private static void tickFeastData() {
-        if (feastFetchInProgress) return;
-        if (System.currentTimeMillis() < feastNextFetchMs) return;
-
-        feastFetchInProgress = true;
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(FEAST_API_URL))
-                .timeout(Duration.ofSeconds(10))
-                .header("User-Agent", "Mozilla/5.0")
-                .GET()
-                .build();
-        HTTP_CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString())
-                .whenComplete((response, error) -> {
-                    try {
-                        if (error != null || response == null || response.statusCode() != 200) {
-                            feastNextFetchMs = System.currentTimeMillis() + FEAST_FALLBACK_POLL_MS;
-                            return;
-                        }
-                        HarvestFeastSnapshot snapshot = HarvestFeastSnapshot.parse(
-                                response.body(), System.currentTimeMillis(), FEAST_FALLBACK_POLL_MS);
-                        feastActive = snapshot.active();
-                        feastActiveCrops = snapshot.activeCrops();
-                        feastNextFetchMs = snapshot.nextFetchMs();
-                    } catch (Exception parseError) {
-                        feastNextFetchMs = System.currentTimeMillis() + FEAST_FALLBACK_POLL_MS;
-                    } finally {
-                        feastInitialFetchComplete = true;
-                        feastFetchInProgress = false;
-                    }
-                });
+        // Privacy build: no third-party Harvest Feast API requests.
+        feastActive = false;
+        feastActiveCrops = List.of();
+        feastInitialFetchComplete = true;
     }
 
     // -------------------------------------------------------------------------
