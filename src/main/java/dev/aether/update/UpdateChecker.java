@@ -35,22 +35,7 @@ public final class UpdateChecker {
     }
 
     public static void checkAndNotify() {
-        Minecraft client = Minecraft.getInstance();
-        if (!fetchStarted) {
-            fetchStarted = true;
-            CompletableFuture.runAsync(() -> {
-                String latest = fetchLatestTag();
-                cachedLatestVersion = latest != null ? latest : "";
-                if (latest != null) {
-                    notifyIfOutdated(latest);
-                }
-            });
-            return;
-        }
-
-        if (cachedLatestVersion != null && !cachedLatestVersion.isEmpty()) {
-            notifyIfOutdated(cachedLatestVersion);
-        }
+        // Privacy build: online update checks are disabled.
     }
 
     public static String getCachedLatestVersion() {
