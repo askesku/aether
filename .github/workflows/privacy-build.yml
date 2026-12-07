@@ -31,4 +31,4 @@ jobs:
           path: build/libs/*.jar
           if-no-files-found: error
 
-# Re-run build after the 26.2 source port.
+# Re-run build after the 26.2 config compatibility fix.
