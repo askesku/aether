@@ -53,7 +53,7 @@ public final class MiningAutomationManager {
         }
 
         if (!enabled || client.player == null || client.level == null
-                || client.screen != null || !(client.hitResult instanceof BlockHitResult hit)) {
+                || client.gui.screen() != null || !(client.hitResult instanceof BlockHitResult hit)) {
             releaseAttack(client);
             return;
         }
