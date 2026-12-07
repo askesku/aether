@@ -3,7 +3,7 @@ name: Privacy build verification
 on:
   push:
     branches:
-      - privacy-hardening
+      - privacy-hardening-26.2
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,6 @@ jobs:
       - name: Upload JARs
         uses: actions/upload-artifact@v4
         with:
-          name: aether-privacy-hardening
+          name: aether-privacy-hardening-26.2
           path: build/libs/*.jar
           if-no-files-found: error
