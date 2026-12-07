@@ -43,3 +43,6 @@ dev.aether.ui.providers.settings.ThemeOptionsSettingsRegistryProvider
 dev.aether.ui.providers.modules.BazaarRegistryProvider
 dev.aether.ui.providers.modules.CombatRegistryProvider
 dev.aether.ui.providers.modules.DungeonsRegistryProvider
+dev.aether.ui.providers.modules.TheEndRegistryProvider
+dev.aether.ui.providers.modules.FishingRegistryProvider
+dev.aether.ui.providers.modules.KuudraRegistryProvider
