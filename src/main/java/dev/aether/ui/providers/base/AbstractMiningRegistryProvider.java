@@ -5,9 +5,9 @@ import dev.aether.ui.MainGUIRegistryProvider;
 import dev.aether.ui.settings.ModulesTab;
 
 public abstract class AbstractMiningRegistryProvider implements MainGUIRegistryProvider {
-    private static final String SECTION_ID = "other";
-    private static final String SECTION_NAME = "Other";
-    private static final int SECTION_ORDER = 150;
+    private static final String SECTION_ID = "mining";
+    private static final String SECTION_NAME = "Mining";
+    private static final int SECTION_ORDER = 120;
     private final int order;
 
     protected AbstractMiningRegistryProvider(int order) {
