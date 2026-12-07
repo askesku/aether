@@ -45,10 +45,9 @@ public final class AetherFallbackPackLoader {
     private static Pack loadPack() {
         try {
             Files.createDirectories(PACK_DIR);
-            try (HttpClient client = HttpClient.newHttpClient()) {
-                if (shouldDownload() && !downloadPack(client) && shouldDownload()) {
-                    loadBundledFallbackPack();
-                }
+            // Privacy build: never download resource packs at runtime.
+            if (shouldDownload()) {
+                loadBundledFallbackPack();
             }
             return buildPack();
         } catch (Exception exception) {
