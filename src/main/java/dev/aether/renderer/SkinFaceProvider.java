@@ -47,25 +47,7 @@ public final class SkinFaceProvider {
     }
 
     private static void ensureLoaded() {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.getConnection() == null) return;
-
-        UUID uuid = mc.player.getUUID();
-        if (uuid.equals(loadedUuid) || fetching) return;
-        if (System.currentTimeMillis() < nextAttemptMs) return;
-
-        PlayerInfo info = mc.getConnection().getPlayerInfo(uuid);
-        if (info == null) return;
-
-        String url = skinUrl(info.getProfile());
-        if (url == null) return;
-
-        fetching = true;
-        // Own daemon thread, not MacroWorkerThread: macro stops drain that queue
-        // and would silently drop the fetch.
-        Thread thread = new Thread(() -> download(uuid, url), "aether-skin-face");
-        thread.setDaemon(true);
-        thread.start();
+        // Privacy build: do not fetch player skin images from external URLs.
     }
 
     private static void download(UUID uuid, String url) {
