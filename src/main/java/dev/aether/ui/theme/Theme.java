@@ -28,29 +28,29 @@ public class Theme {
     // BACKGROUND COLORS (mutable for theming)
     // ============================================================
 
-    public static int BG_PRIMARY    = 0xFF20252B;
-    public static int BG_SECONDARY  = 0xFF2A3038;
-    public static int BG_TERTIARY   = 0xFF171B21;
-    public static int BG_HOVER      = 0xFF38414D;
-    public static int BG_ACTIVE     = 0xFF414B58;
-    public static int BG_FIELD      = 0xFF323A45;
+    public static int BG_PRIMARY    = 0xFF111B2B;
+    public static int BG_SECONDARY  = 0xFF1B2A40;
+    public static int BG_TERTIARY   = 0xFF0D1625;
+    public static int BG_HOVER      = 0xFF263D5B;
+    public static int BG_ACTIVE     = 0xFF304C70;
+    public static int BG_FIELD      = 0xFF20344E;
 
-    public static int PANEL_BG      = 0xFF20262D;
-    public static int SIDEBAR_BG    = 0xFF171C23;
+    public static int PANEL_BG      = 0xFF142238;
+    public static int SIDEBAR_BG    = 0xFF0B1422;
     // setting rows and module cards
-    public static int CARD_BG       = 0xFF2B333D;
+    public static int CARD_BG       = 0xFF1A2B42;
     // slider value box, dropdown button, action button
-    public static int ELEMENT_BG    = 0xFF36404B;
-    public static int SEPARATOR     = 0xFF4A5563;
+    public static int ELEMENT_BG    = 0xFF243B58;
+    public static int SEPARATOR     = 0xFF344D6C;
 
     // ============================================================
     // ACCENT COLORS (mutable for theming)
     // ============================================================
 
-    public static int ACCENT_PRIMARY   = 0xFFD32F2F;
-    public static int ACCENT_SECONDARY = 0xFFB71C1C;
-    public static int ACCENT_DIM       = 0x55D32F2F;
-    public static int ACCENT_GLOW      = 0x99D32F2F;
+    public static int ACCENT_PRIMARY   = 0xFF60A5FA;
+    public static int ACCENT_SECONDARY = 0xFF3B82F6;
+    public static int ACCENT_DIM       = 0x5560A5FA;
+    public static int ACCENT_GLOW      = 0x9960A5FA;
     public static int ACCENT_ENABLED   = 0xFF4CAF50;
     public static int ACCENT_WARNING   = 0xFFF59E0B;
     public static int ACCENT_ERROR     = 0xFFEF4444;
@@ -63,10 +63,10 @@ public class Theme {
     // BORDER COLORS (mutable for theming)
     // ============================================================
 
-    public static int BORDER_DEFAULT = 0xFF667383;
-    public static int BORDER_HOVER   = 0xFF8795A5;
-    public static int BORDER_ACTIVE  = 0xFFD32F2F;
-    public static int BORDER_ACCENT  = 0xFFD32F2F;
+    public static int BORDER_DEFAULT = 0xFF45617F;
+    public static int BORDER_HOVER   = 0xFF6D8FB8;
+    public static int BORDER_ACTIVE  = 0xFF60A5FA;
+    public static int BORDER_ACCENT  = 0xFF60A5FA;
     public static final int BORDER_DRAG   = 0xFFAAAAFF;
     public static final int BORDER_RESIZE = 0xFFFFAA00;
 
@@ -79,7 +79,7 @@ public class Theme {
     public static final int TEXT_TERTIARY  = 0xFF6B7280;
     public static int TEXT_DIM       = 0xFFB0BAC6;
     public static final int TEXT_DISABLED  = 0xFF4B5563;
-    public static final int TEXT_ACCENT    = 0xFF6366F1;
+    public static final int TEXT_ACCENT    = 0xFF93C5FD;
 
     // unselected tabs, descriptions, dim labels
     public static int TEXT_MUTED     = 0xFF9AA6B2;
@@ -101,10 +101,10 @@ public class Theme {
     public static int SLIDER_LEFT    = 0xFF4FA3D1;
 
     // Dropdown
-    public static int DROPDOWN_BTN_BG       = 0xFF36404B;
+    public static int DROPDOWN_BTN_BG       = 0xFF243B58;
 
     // Action button
-    public static int ACTION_BTN_BG    = 0xFF36404B;
+    public static int ACTION_BTN_BG    = 0xFF243B58;
     public static int ACTION_BTN_HOVER = 0xFF46515E;
 
     // ============================================================
