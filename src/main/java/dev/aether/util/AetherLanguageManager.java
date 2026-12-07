@@ -49,9 +49,7 @@ public final class AetherLanguageManager {
     public static void init() {
         ensureLanguageDir();
         reloadSelectedLanguage();
-        if (INITIALIZED.compareAndSet(false, true)) {
-            refreshFromRemoteAsync(false);
-        }
+        // Privacy build: use bundled/cached translations only; never contact GitHub automatically.
     }
 
     public static void onConfigLoaded() {
