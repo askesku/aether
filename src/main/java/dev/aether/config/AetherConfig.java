@@ -45,6 +45,15 @@ public final class AetherConfig {
                 HumanizationPresetManager.init();
                 FarmingMacroPresetManager.init();
                 load();
+                // Privacy build: force all account, telemetry, remote-control, webhook, IRC, and update features off.
+                AUTO_UPDATE.set(false);
+                CHECK_FOR_UPDATES.set(false);
+                SEND_DISCORD_STATUS.set(false);
+                DISCORD_WEBHOOK_URL.set("");
+                IRC_ENABLED.set(false);
+                REMOTE_CONTROL_ENABLED.set(false);
+                REMOTE_CONTROL_BOT_TOKEN.set("");
+                save();
                 AetherLanguageManager.init();
         }
 
