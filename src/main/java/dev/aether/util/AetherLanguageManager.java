@@ -106,6 +106,13 @@ public final class AetherLanguageManager {
     }
 
     public static void refreshFromRemoteAsync(boolean notifyUser) {
+        // Network language-pack downloads are disabled in this privacy-hardened build.
+        if (notifyUser) {
+            runOnClientThread(() -> NotificationManager.info(
+                    "Language Pack Refresh", "Online language downloads are disabled in this privacy build"));
+        }
+        return;
+        /*
         if (!REFRESH_IN_PROGRESS.compareAndSet(false, true)) {
             if (notifyUser) {
                 runOnClientThread(() -> NotificationManager.info("Language Pack Refresh", "Refresh already in progress"));
