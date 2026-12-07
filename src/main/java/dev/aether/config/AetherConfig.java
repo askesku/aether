@@ -45,7 +45,7 @@ public final class AetherConfig {
                 HumanizationPresetManager.init();
                 FarmingMacroPresetManager.init();
                 load();
-                // Privacy build: force all account, telemetry, remote-control, webhook, IRC, and update features off.
+                // Privacy build: force account, telemetry, remote-control, webhook, IRC, and update features off.
                 AUTO_UPDATE.set(false);
                 CHECK_FOR_UPDATES.set(false);
                 SEND_DISCORD_STATUS.set(false);
@@ -368,6 +368,7 @@ public final class AetherConfig {
                         .range(0, 5000);
         public static final IntEntry PEST_CHAT_TRIGGER_DELAY_MAX = Config.integer("pestChatTriggerDelayMax", 3000)
                         .range(0, 5000);
+        public static final BooleanEntry PEST_DESTROYER_WALK_MODE = Config.bool("pestDestroyerWalkMode", false);
         public static final BooleanEntry DELAY_PEST_FOR_CROP_FEVER = Config.bool("delayPestForCropFever", false);
         public static final BooleanEntry PEST_ON_TRACK_ENABLED = Config.bool("pestOnTrackEnabled", false);
         // start: farmhelper ish pest on track
@@ -486,7 +487,7 @@ public final class AetherConfig {
 
         // -- VISITOR ---------------------------------------------------------------
 
-        public static final IntEntry VISITOR_THRESHOLD = Config.integer("visitorThreshold", 5).range(1, 25);
+        public static final IntEntry VISITOR_THRESHOLD = Config.integer("visitorThreshold", 5).range(1, 10);
         public static final BooleanEntry AUTO_VISITOR = Config.bool("autoVisitor", false);
         public static final ListEntry<String> VISITOR_ignore = Config.list("visitorignore",
                         Arrays.asList("Spaceman", "Ravenous Rhino", "Taylor", "Vinyl Collector"), String.class);
