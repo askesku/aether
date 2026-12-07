@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 public enum ThemePreset {
+    BLUE("Blue", "blue"),
     SLATE("Slate", "slate"),
     SAGE("Sage", "sage"),
     MATCHA("Matcha", "matcha"),
