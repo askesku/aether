@@ -527,8 +527,8 @@ public final class ProfitPricing {
     }
 
     private synchronized void fetchBazaarPrices() {
+        // Privacy build: no requests to external pricing APIs.
         lastBazaarFetchTime = System.currentTimeMillis();
-        new Thread(() -> performFetchInternal(HttpClient.newHttpClient()), "Aether-Profit-Pricing").start();
     }
 
     private void performFetchInternal(HttpClient httpClient) {
