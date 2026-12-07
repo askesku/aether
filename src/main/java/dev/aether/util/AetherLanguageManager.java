@@ -145,6 +145,7 @@ public final class AetherLanguageManager {
         }, "aether-language-refresh");
         thread.setDaemon(true);
         thread.start();
+        */
     }
 
     public static void reloadSelectedLanguage() {
