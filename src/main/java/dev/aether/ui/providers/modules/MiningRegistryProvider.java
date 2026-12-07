@@ -1,6 +1,7 @@
 package dev.aether.ui.providers.modules;
 
 import dev.aether.config.AetherConfig;
+import dev.aether.modules.mining.MiningAutomationManager;
 import dev.aether.ui.MainGUIRegistry;
 import dev.aether.ui.providers.base.AbstractMiningRegistryProvider;
 import dev.aether.ui.settings.InfoSetting;
@@ -30,9 +31,16 @@ public final class MiningRegistryProvider extends AbstractMiningRegistryProvider
                             AetherConfig.save();
                         }));
 
+        SettingGroup oreScanner = SettingGroup.alwaysOn(
+                        "Ore Scanner",
+                        "Nearby ore detection and AOTE/AOTV hotbar helper")
+                .add(new InfoSetting("Scanner Status", MiningAutomationManager::getScannerStatus).multiline())
+                .add(new InfoSetting("Controls",
+                        () -> "F9: toggle nearby ore scan. F8: toggle mining assist while aiming at a supported block. The scanner reports target coordinates and AOTE range guidance; it does not move or teleport the player." ).multiline());
+
         return MainGUIRegistry.subTab(
                 "Metal Detector",
                 "Crystal Hollows metal detector automation settings",
-                List.of(metalDetector));
+                List.of(metalDetector, oreScanner));
     }
 }
