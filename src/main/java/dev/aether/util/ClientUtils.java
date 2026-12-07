@@ -252,7 +252,7 @@ public class ClientUtils {
 
     public static boolean isInventoryScreenOpen() {
         Minecraft client = Minecraft.getInstance();
-        return client != null && client.screen instanceof AbstractContainerScreen<?>;
+        return client != null && client.gui.screen() instanceof AbstractContainerScreen<?>;
     }
 
     // keeps closing any gui that reappears for the full stabilization window, so callers can rely on it not returning before the next action is safe
@@ -266,16 +266,16 @@ public class ClientUtils {
         Screen screenBeingClosed = null;
         while (true) {
             long remaining = deadline - System.currentTimeMillis();
-            Screen currentScreen = client.screen;
+            Screen currentScreen = client.gui.screen();
             if (currentScreen == null) {
                 screenBeingClosed = null;
             } else if (currentScreen != screenBeingClosed) {
                 screenBeingClosed = currentScreen;
                 Runnable closeAction = () -> {
-                    if (client.player != null && client.screen != null) {
+                    if (client.player != null && client.gui.screen() != null) {
                         client.player.closeContainer();
-                    } else if (client.screen != null) {
-                        client.setScreen(null);
+                    } else if (client.gui.screen() != null) {
+                        client.gui.setScreen(null);
                     }
                 };
 
@@ -388,16 +388,18 @@ public class ClientUtils {
 
     public static long getPurse() {
         Minecraft client = Minecraft.getInstance();
+        // -1 means "balance unknown". Returning 0 here used to make a scoreboard flicker (world swap,
+        // lobby change) look like the purse dropped to zero and then jumped back up.
         if (client.level == null || client.player == null)
-            return 0;
+            return -1;
 
         Scoreboard scoreboard = client.level.getScoreboard();
         if (scoreboard == null)
-            return 0;
+            return -1;
 
         Objective sidebar = scoreboard.getDisplayObjective(DisplaySlot.SIDEBAR);
         if (sidebar == null)
-            return 0;
+            return -1;
 
         Collection<PlayerScoreEntry> scores = scoreboard.listPlayerScores(sidebar);
         for (PlayerScoreEntry entry : scores) {
@@ -407,16 +409,10 @@ public class ClientUtils {
             if (team != null) {
                 fullText = team.getPlayerPrefix().getString() + entryName + team.getPlayerSuffix().getString();
             }
-            String line = fullText.replaceAll("(?i)\\u00A7[0-9A-FK-ORZ]", "").replaceAll(",", "").trim();
-
-            if (line.contains("Purse:")) {
-                try {
-                    String valuePart = line.split("Purse:")[1].trim();
-                    // Handle "26,000,000 (+300)" by taking only the first part before any space
-                    String mainBalance = valuePart.split(" ")[0].replaceAll("[^0-9]", "");
-                    return Long.parseLong(mainBalance);
-                } catch (Exception ignored) {
-                }
+            String line = fullText.replaceAll("(?i)\\u00A7[0-9A-FK-ORZ]", "").trim();
+            long balance = dev.aether.modules.profit.ProfitTrackingRules.parsePurseLine(line);
+            if (balance >= 0) {
+                return balance;
             }
         }
         return -1;
@@ -566,7 +562,7 @@ public class ClientUtils {
             }
 
             long guiStart = System.currentTimeMillis();
-            while (client.screen != null && System.currentTimeMillis() - guiStart < 5000) {
+            while (client.gui.screen() != null && System.currentTimeMillis() - guiStart < 5000) {
                 Thread.sleep(50);
             }
 
@@ -786,7 +782,7 @@ public class ClientUtils {
             return;
         }
 
-        if (UngrabMouse.isMouseUngrabbed() && client.screen == null) {
+        if (UngrabMouse.isMouseUngrabbed() && client.gui.screen() == null) {
             client.execute(() -> {
                 if (client.player == null) {
                     return;

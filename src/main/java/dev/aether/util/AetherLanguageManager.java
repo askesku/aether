@@ -49,7 +49,9 @@ public final class AetherLanguageManager {
     public static void init() {
         ensureLanguageDir();
         reloadSelectedLanguage();
-        // Privacy build: use bundled/cached translations only; never contact GitHub automatically.
+        if (INITIALIZED.compareAndSet(false, true)) {
+            refreshFromRemoteAsync(false);
+        }
     }
 
     public static void onConfigLoaded() {
@@ -106,10 +108,38 @@ public final class AetherLanguageManager {
     }
 
     public static void refreshFromRemoteAsync(boolean notifyUser) {
-        if (notifyUser) {
-            runOnClientThread(() -> NotificationManager.info(
-                    "Language Pack Refresh", "Online language downloads are disabled in this privacy build"));
+        if (!REFRESH_IN_PROGRESS.compareAndSet(false, true)) {
+            if (notifyUser) {
+                runOnClientThread(() -> NotificationManager.info("Language Pack Refresh", "Refresh already in progress"));
+            }
+            return;
         }
+
+        Thread thread = new Thread(() -> {
+            try {
+                int downloaded = refreshFromRemote();
+                reloadSelectedLanguage();
+                refreshLocalizedUi();
+                if (notifyUser) {
+                    String message = downloaded == 1
+                            ? AetherLang.localize("Downloaded 1 language pack")
+                            : String.format(Locale.US, AetherLang.localize("Downloaded %d language packs"), downloaded);
+                    runOnClientThread(() -> NotificationManager.success("Language Pack Refresh", message));
+                }
+            } catch (Exception e) {
+                Aether.LOGGER.warn("Failed to refresh language packs: {}", e.getMessage());
+                if (notifyUser) {
+                    runOnClientThread(() -> NotificationManager.error("Language Pack Refresh Failed",
+                            e.getMessage() == null || e.getMessage().isBlank()
+                                    ? "Unable to fetch language packs"
+                                    : e.getMessage()));
+                }
+            } finally {
+                REFRESH_IN_PROGRESS.set(false);
+            }
+        }, "aether-language-refresh");
+        thread.setDaemon(true);
+        thread.start();
     }
 
     public static void reloadSelectedLanguage() {
@@ -215,8 +245,8 @@ public final class AetherLanguageManager {
         MainGUIRegistry.refresh();
         runOnClientThread(() -> {
             Minecraft client = Minecraft.getInstance();
-            if (client.screen != null) {
-                client.screen.resize(client.getWindow().getGuiScaledWidth(),
+            if (client.gui.screen() != null) {
+                client.gui.screen().resize(client.getWindow().getGuiScaledWidth(),
                         client.getWindow().getGuiScaledHeight());
             }
         });

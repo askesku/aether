@@ -91,8 +91,19 @@ public final class ClientFeatureBootstrap {
                 PestTrackerAbility.renderWorld();
             }
             if (drawFunEffects) {
-                FunRenderer.renderWorld(ctx);
+                FunRenderer.renderAfterMain();
             }
+        });
+
+        // 26.2 only takes vertices and text while submits are being collected
+        LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> {
+            if (StreamerModeManager.isEnabled()) {
+                return;
+            }
+            if (PositionHighlighter.hasVisibleHighlights()) {
+                PositionHighlighter.collectLabels(ctx);
+            }
+            FunRenderer.collectSubmits(ctx);
         });
 
         ClientLifecycleEvents.CLIENT_STOPPING.register(PerformanceModeManager::stop);
@@ -113,6 +124,8 @@ public final class ClientFeatureBootstrap {
         // until the game closes never fires onMacroStop(), so this prevents the day's
         // un-committed time from being lost on exit.
         dev.aether.modules.session.DailyFarmTimeTracker.persistNow();
+        // Profit totals are saved in batches; write whatever is still pending before exit.
+        dev.aether.modules.profit.ProfitManager.flush();
         AetherTelemetryService.shutdown();
         AetherBanService.shutdown();
         IrcManager.shutdown();

@@ -12,7 +12,7 @@
 </div>
 
 <p align="center">
-  hypixel skyblock farming qol mod for <b>26.1.2</b>
+  hypixel skyblock farming qol mod for <b>26.2</b>
 </p>
 <p align="center">
   <a href="https://discord.com/invite/BZxsfAcYYW">
@@ -30,8 +30,8 @@
 ---
 
 ## how to install
-1. install [fabric for 26.1.2](https://fabricmc.net/use/installer/).
-2. Install [fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.1.2) & [fabric language kotlin](https://modrinth.com/mod/fabric-language-kotlin).
+1. install [fabric for 26.2](https://fabricmc.net/use/installer/).
+2. Install [fabric API](https://modrinth.com/mod/fabric-api/versions?g=26.2) & [fabric language kotlin](https://modrinth.com/mod/fabric-language-kotlin).
 3. download the latest jar from the [releases page](https://github.com/mizly/aether/releases).
 4. put aether & the other jar files into `.minecraft/mods`.
 5. launch minecraft (make sure you're on the fabric profile).
@@ -49,10 +49,11 @@ To contribute to language packs, see the [`translations/`](translations/) direct
 
 | Locale | Covered | Percentage |
 | --- | ---: | ---: |
-| `jp_jp` | 303/769 | 39.4% |
-| `pr_us` | 253/769 | 32.9% |
-| `pt_pt` | 477/769 | 62.0% |
-| `ru_ru` | 492/769 | 64.0% |
-| `test` | 516/769 | 67.1% |
-| `zh_cn` | 508/769 | 66.1% |
+| `ckb_iq` | 759/770 | 98.6% |
+| `jp_jp` | 303/770 | 39.4% |
+| `pr_us` | 253/770 | 32.9% |
+| `pt_pt` | 477/770 | 61.9% |
+| `ru_ru` | 492/770 | 63.9% |
+| `test` | 516/770 | 67.0% |
+| `zh_cn` | 508/770 | 66.0% |
 <!-- translation-coverage:end -->
