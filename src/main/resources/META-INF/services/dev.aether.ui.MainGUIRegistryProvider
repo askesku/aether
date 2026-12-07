@@ -40,3 +40,6 @@ dev.aether.ui.providers.settings.AccountSettingsRegistryProvider
 dev.aether.ui.providers.settings.KeybindsSettingsRegistryProvider
 dev.aether.ui.providers.settings.LanguageSettingsRegistryProvider
 dev.aether.ui.providers.settings.ThemeOptionsSettingsRegistryProvider
+dev.aether.ui.providers.modules.BazaarRegistryProvider
+dev.aether.ui.providers.modules.CombatRegistryProvider
+dev.aether.ui.providers.modules.DungeonsRegistryProvider
